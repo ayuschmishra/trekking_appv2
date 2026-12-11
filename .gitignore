@@ -1,8 +1,12 @@
-venv/
+# Python
+.venv/
 __pycache__/
-*.db
-node_modules/
-dist/
-.env
-dump.rdb
-celerybeat-schedule*
+*.pyc
+
+# Local data (made by init_db.py and the export job)
+backend/instance/
+backend/exports/*.csv
+
+# Celery beat creates these when it runs
+backend/celerybeat-schedule*
+backend/mail_secret.py

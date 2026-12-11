@@ -30,3 +30,27 @@ Frequently accessed trek data is cached in Redis with expiry, so API responses s
 - SQLite (database, created programmatically)
 - Redis (caching)
 - Celery + Redis (background and scheduled jobs)
+
+## How to run (Windows)
+
+You need Python 3 and Redis running on `localhost:6379`.
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+cd backend
+python init_db.py      # creates the database and the admin (admin / admin123)
+python seed_data.py    # optional: demo staff, users and treks (password = username + "123")
+python app.py          # open http://127.0.0.1:5000
+```
+
+Background jobs (each in its own terminal, inside `backend`):
+
+```
+celery -A jobs.celery_app:celery worker --loglevel=info --pool=solo
+celery -A jobs.celery_app:celery beat --loglevel=info
+```
+
+Emails: copy `backend/mail_secret_example.py` to `backend/mail_secret.py` and fill in a Gmail address and app password. That file is in `.gitignore`, so it never goes to GitHub. Without it the app still runs; only the emails are off.

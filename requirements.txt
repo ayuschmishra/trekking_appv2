@@ -1,0 +1,7 @@
+flask
+flask-sqlalchemy
+flask-caching
+redis
+celery
+flask-jwt-extended
+packaging
