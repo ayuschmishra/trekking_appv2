@@ -9,4 +9,4 @@ backend/exports/*.csv
 
 # Celery beat creates these when it runs
 backend/celerybeat-schedule*
-backend/mail_secret.py
+

@@ -1,16 +1,15 @@
 # All settings in one place. app.py loads this file with app.config.from_pyfile("config.py").
 
 # --- Email (Gmail SMTP) ---
-# The real Gmail address + app password live in mail_secret.py, which is in
-# .gitignore so it never goes to GitHub. A fresh copy of the project won't have
-# it: copy mail_secret_example.py to mail_secret.py and fill it in.
-# Without it the app still starts; only the emails (Celery jobs) can't be sent.
+# The Gmail address + app password live in mail_secret.py (blank by default:
+# fill them in on your own PC, never push real values).
+# Without them the app still starts; only the emails (Celery jobs) can't be sent.
 try:
     from mail_secret import MAIL_USERNAME, MAIL_PASSWORD
 except ImportError:
     MAIL_USERNAME = ""
     MAIL_PASSWORD = ""
-    print("mail_secret.py not found: emails are turned off (see mail_secret_example.py)")
+    print("mail_secret.py not found: emails are turned off")
 
 import os
 
