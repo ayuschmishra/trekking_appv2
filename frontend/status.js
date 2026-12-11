@@ -4,7 +4,7 @@
 
 const COLORS = {
     // trek status
-    Pending: "bg-orange",          // waiting for admin / payment not made yet
+    Pending: "bg-orange",          // trek: no staff assigned yet / payment: not paid yet
     Approved: "bg-primary",        // blue: approved, staff has not opened it yet
     Open: "bg-success",            // green: can be booked
     Closed: "bg-danger",           // red: no more bookings
@@ -19,6 +19,8 @@ const COLORS = {
     Paid: "bg-success",
 };
 
+// statusColor(): gives the Bootstrap colour class for a status word.
+// Unknown words fall back to grey.
 export function statusColor(status) {
     return COLORS[status] || "bg-secondary";
 }

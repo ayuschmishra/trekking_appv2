@@ -28,7 +28,7 @@ export default {
             <div class="card-body">
                 <table class="table table-bordered table-hover align-middle mb-0" v-if="shown.length">
                     <thead class="table-dark">
-                        <tr><th>#</th><th>Trekker</th><th>Trek</th><th>Booked on</th><th>Status</th><th>Payment</th></tr>
+                        <tr><th>#</th><th>Trekker</th><th>Trek</th><th>Booked on</th><th>Status</th><th>Payment</th><th>Action</th></tr>
                     </thead>
                     <tbody>
                         <tr v-for="b in shown" :key="b.id">
@@ -37,11 +37,11 @@ export default {
                             <td>{{ b.trek_name }}<br><small class="text-muted">starts {{ b.start_date }}</small></td>
                             <td>{{ b.booking_date }}</td>
                             <td><span class="badge" :class="statusColor(b.status)">{{ b.status }}</span></td>
+                            <td><span class="badge" :class="statusColor(b.payment_status)">{{ b.payment_status }}</span></td>
                             <td class="text-nowrap">
-                                <!-- one button: shows the current payment state, a click switches it -->
-                                <button class="btn btn-sm" :class="b.payment_status === 'Paid' ? 'btn-success' : 'btn-orange'"
-                                        title="Click to switch Paid / Pending" @click="togglePayment(b)">
-                                    {{ b.payment_status }}
+                                <!-- switches Paid <-> Pending; no button on cancelled bookings -->
+                                <button v-if="b.status !== 'Cancelled'" class="btn btn-sm btn-outline-secondary" @click="togglePayment(b)">
+                                    {{ b.payment_status === 'Paid' ? 'Mark unpaid' : 'Mark paid' }}
                                 </button>
                             </td>
                         </tr>

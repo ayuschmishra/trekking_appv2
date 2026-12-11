@@ -37,12 +37,17 @@ def search_by_name_or_id(query, model, q):
     """Search boxes accept either an id number or a piece of the name."""
     if not q:
         return query
-    if q.isdigit():
-        return query.filter(model.id == int(q))
+    like = "%" + q + "%"
+    # name (and username for users) contains the text; ilike = case-insensitive LIKE
     # Users also match on username, because a trekker may not have filled in a name yet.
     if hasattr(model, "username"):
-        return query.filter(or_(model.name.ilike("%" + q + "%"), model.username.ilike("%" + q + "%")))
-    return query.filter(model.name.ilike("%" + q + "%"))   # ilike = case-insensitive LIKE
+        match = or_(model.name.ilike(like), model.username.ilike(like))
+    else:
+        match = model.name.ilike(like)
+    # a number can be the id OR part of a name (e.g. "1" finds id 1 and "user1")
+    if q.isdigit():
+        match = or_(model.id == int(q), match)
+    return query.filter(match)
 # used in: admin list_treks / list_staff / list_users (the ?q= search box)
 
 
