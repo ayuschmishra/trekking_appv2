@@ -12,7 +12,7 @@ export default {
 
         <table class="table table-bordered bg-white" v-if="participants.length">
             <thead class="table-dark">
-                <tr><th>Booking</th><th>Trekker</th><th>Booked on</th><th>Status</th><th>Payment</th></tr>
+                <tr><th>Booking</th><th>Trekker</th><th>Booked on</th><th>Status</th><th>Payment</th><th>Action</th></tr>
             </thead>
             <tbody>
                 <tr v-for="b in participants" :key="b.id">
@@ -20,11 +20,11 @@ export default {
                     <td>{{ b.user_name }}</td>
                     <td>{{ b.booking_date }}</td>
                     <td><span class="badge" :class="statusColor(b.status)">{{ b.status }}</span></td>
-                    <td>
-                        <!-- one button: shows the current payment state, a click switches it -->
-                        <button class="btn btn-sm" :class="b.payment_status === 'Paid' ? 'btn-success' : 'btn-orange'"
-                                title="Click to switch Paid / Pending" @click="togglePayment(b)">
-                            {{ b.payment_status }}
+                    <td><span class="badge" :class="statusColor(b.payment_status)">{{ b.payment_status }}</span></td>
+                    <td class="text-nowrap">
+                        <!-- switches Paid <-> Pending; no button on cancelled bookings -->
+                        <button v-if="b.status !== 'Cancelled'" class="btn btn-sm btn-outline-secondary" @click="togglePayment(b)">
+                            {{ b.payment_status === 'Paid' ? 'Mark unpaid' : 'Mark paid' }}
                         </button>
                     </td>
                 </tr>

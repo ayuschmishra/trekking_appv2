@@ -3,6 +3,7 @@
 
 import { apiCall } from "../../api.js";
 
+// emptyForm(): a blank "create staff" form. Used at start, after Save and on Cancel.
 function emptyForm() {
     return {
         username: "", password: "", name: "", email: "", contact: "",
@@ -109,6 +110,7 @@ export default {
             }
         },
 
+        // startEdit(): fills the form at the top with this row, so Save does a PUT (edit) not a POST (create)
         startEdit(s) {
             this.editingId = s.id;
             this.form = {
@@ -118,6 +120,7 @@ export default {
             window.scrollTo(0, 0);
         },
 
+        // cancelEdit(): leaves edit mode and clears the form back to "create new"
         cancelEdit() {
             this.editingId = null;
             this.form = emptyForm();

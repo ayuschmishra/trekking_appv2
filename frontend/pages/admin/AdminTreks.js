@@ -144,6 +144,7 @@ export default {
             }
         },
 
+        // startEdit(): fills the form at the top with this row, so Save does a PUT (edit) not a POST (create)
         startEdit(trek) {
             this.editingId = trek.id;
             // copy only the form fields, so typing doesn't change the table row
@@ -155,6 +156,7 @@ export default {
             window.scrollTo(0, 0);   // the form is at the top of the page
         },
 
+        // cancelEdit(): leaves edit mode and clears the form back to "create new"
         cancelEdit() {
             this.editingId = null;
             this.form = emptyForm();
